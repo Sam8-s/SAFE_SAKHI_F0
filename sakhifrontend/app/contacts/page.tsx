@@ -13,10 +13,8 @@ interface Contact {
 export default function ContactsPage() {
   const { user, isLoading } = useAuth();
   const router = useRouter();
-  const [contacts, setContacts] = useState<Contact[]>([
-    { id: "1", name: "Mom", phone: "+91 98765 43210", relation: "Mother" },
-    { id: "2", name: "Dad", phone: "+91 98765 43211", relation: "Father" },
-  ]);
+  const [contacts, setContacts] = useState<Contact[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [relation, setRelation] = useState("");
@@ -24,6 +22,25 @@ export default function ContactsPage() {
   useEffect(() => {
     if (!isLoading && !user) router.push("/login");
   }, [user, isLoading, router]);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("emergency_contacts");
+    if (saved) {
+      setContacts(JSON.parse(saved));
+    } else {
+      setContacts([
+        { id: "1", name: "Mom", phone: "+919876543210", relation: "Mother" },
+        { id: "2", name: "Dad", phone: "+919999999999", relation: "Father" },
+      ]);
+    }
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem("emergency_contacts", JSON.stringify(contacts));
+    }
+  }, [contacts, isLoaded]);
 
   const addContact = () => {
     if (!name || !phone) return;

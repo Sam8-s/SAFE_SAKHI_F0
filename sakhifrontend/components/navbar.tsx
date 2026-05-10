@@ -23,6 +23,7 @@ export function Navbar() {
       <div className="hidden md:flex items-center gap-8">
         <button onClick={() => router.push("/")} className="text-gray-400 hover:text-white text-sm transition-colors">Home</button>
         <button onClick={() => router.push("/crime-zones")} className="text-gray-400 hover:text-white text-sm transition-colors">Crime Zones</button>
+        <button onClick={() => router.push("/navigation")} className="text-gray-400 hover:text-white text-sm transition-colors">Maps</button>
         <button onClick={() => router.push("/contacts")} className="text-gray-400 hover:text-white text-sm transition-colors">Contacts</button>
         <button onClick={() => router.push("/dashboard")} className="text-gray-400 hover:text-white text-sm transition-colors">Dashboard</button>
       </div>
